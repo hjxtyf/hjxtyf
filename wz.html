@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一份特别的惊喜</title>
+    <style>
+        /* 定义主题色 */
+        :root {
+            --primary-color: #ff6b81;
+            --secondary-color: #fec107; /* 黄金色 */
+            --text-color: #333;
+            --bg-start: #ffafbd;
+            --bg-end: #ffc3a0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 动态渐变背景 */
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end), #81ecec);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 漂浮的小星星背景元素 */
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 5s infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* 主容器：毛玻璃效果 enhanced */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 85%;
+            max-width: 420px;
+            transition: all 0.5s ease;
+        }
+
+        /* 信封/点击前状态 */
+        #envelope {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 50px 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #envelope:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(255, 107, 129, 0.2);
+        }
+
+        #envelope:active { transform: scale(0.96); }
+
+        .envelope-icon { 
+            font-size: 80px; 
+            margin-bottom: 30px; 
+            display: block; 
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .envelope-title {
+            font-size: 1.3rem;
+            color: #444;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .click-hint { 
+            color: var(--primary-color); 
+            font-weight: bold; 
+            font-size: 1rem;
+            animation: pulse 2s infinite; 
+        }
+
+        /* 内容展示区：华丽卡片 */
+        #content {
+            display: none;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            min-height: 350px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        #content.show {
+            animation: slideInUp 0.8s forwards;
+        }
+
+        @keyframes slideInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 打字机文字 */
+        .typewriter {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--text-color);
+            text-align: left;
+            min-height: 200px;
+            margin-bottom: 20px;
+            /* 增加一点手写感 */
+            letter-spacing: 1px;
+        }
+
+        /* 生日快乐文字：炫彩金 */
+        .birthday-wish {
+            display: none;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-top: 30px;
+            background: linear-gradient(90deg, #ff758c, #fec107, #ff758c);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineGradient 3s linear infinite, popIn 0.8s ease-out;
+            text-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
+        }
+
+        @keyframes shineGradient {
+            to { background-position: 200% center; }
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Confetti 纸屑动画 */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 5;
+            opacity: 0;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop preload="auto">
+        <source src="/hjxtyf/TizzyT - 100_H.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="envelope" onclick="startApp()">
+            <span class="envelope-icon">💌</span>
+            <p class="envelope-title">你有一封尊享的私人讯息</p>
+            <p class="click-hint">—— 点击亲启神秘惊喜 ——</p>
+        </div>
+
+        <div id="content">
+            <div class="typewriter" id="text-box"></div>
+            <div class="birthday-wish" id="final-wish">
+                🎂 生日快乐！<br>
+                ✨ 永远开心，永远闪耀 ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 初始化背景星星
+        function createStars() {
+            const numStars = 50;
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. 告白文字内容 (可修改)
+        const message = "亲爱的，在这个无比特别的日子里，\n想把世间所有的温柔与美好都送给你。\n遇见你，是我生命中最绚烂的奇迹，\n你眼中闪烁的光芒，\n比这夜空中的星辰还要动人。\n今天，不仅是属于你的生日，\n我想大声告诉你：\n“我喜欢你，想一直陪着你。”";
+
+        // 3. 开启惊喜的核心函数
+        function startApp() {
+            // A. 尝试播放音乐 (必须放在用户点击事件内)
+            const music = document.getElementById('bgm');
+            music.play().catch(e => {
+                console.log("音频自动播放被浏览器拦截，通常需要再次交互或检查链接");
+            });
+
+            // B. 界面切换
+            document.getElementById('envelope').style.display = 'none';
+            const content = document.getElementById('content');
+            content.style.display = 'block';
+            setTimeout(() => content.classList.add('show'), 50); // 增加淡入过渡
+            
+            // C. 开始打字
+            typeWriter(message, 'text-box', 0);
+        }
+
+        // 4. 打字机效果函数
+        function typeWriter(text, elementId, i) {
+            const textBox = document.getElementById(elementId);
+            if (i < text.length) {
+                let char = text.charAt(i);
+                textBox.innerHTML += char === '\n' ? '<br>' : char;
+                // 打字速度，数字越小越快
+                setTimeout(() => typeWriter(text, elementId, i + 1), 160);
+            } else {
+                // D. 文字打完后，弹出生日祝福并撒花
+                setTimeout(() => {
+                    document.getElementById('final-wish').style.display = 'block';
+                    createConfetti雨(); // 开始洒黄金雨
+                }, 1200);
+            }
+        }
+
+        // 5. 动态生成黄金 Confetti (纸屑雨)
+        function createConfetti雨() {
+            const colors = ['#fec107', '#ff758c', '#fff', '#ff9f43']; // 金、粉、白、橙
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机化大小、动画时长和延迟，增加丰富感
+                confetti.style.width = (Math.random() * 8 + 4) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.opacity = Math.random() * 0.5 + 0.5;
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s ${Math.random() * 2}s linear forwards`;
+                
+                document.body.appendChild(confetti);
+
+                // 动画结束后移除元素，释放资源
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
